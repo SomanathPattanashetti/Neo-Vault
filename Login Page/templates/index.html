@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Notes - True Byte</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d2d5f 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 30px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating tech elements */
+    .floating-elements {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-element {
+      position: absolute;
+      opacity: 0.06;
+    }
+
+    .circuit-line {
+      background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+      height: 2px;
+      animation: pulse-line 4s ease-in-out infinite;
+    }
+
+    .circuit-1 {
+      width: 300px;
+      top: 10%;
+      right: 15%;
+      animation-delay: 0s;
+    }
+
+    .circuit-2 {
+      width: 250px;
+      top: 80%;
+      left: 10%;
+      transform: rotate(45deg);
+      animation-delay: 1s;
+    }
+
+    .circuit-3 {
+      width: 180px;
+      top: 50%;
+      right: 30%;
+      transform: rotate(-30deg);
+      animation-delay: 2s;
+    }
+
+    .microchip {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, #1e293b, #334155);
+      border: 2px solid #00d4ff;
+      position: relative;
+      animation: chip-glow 3s ease-in-out infinite;
+    }
+
+    .microchip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed);
+      opacity: 0.3;
+    }
+
+    .chip-1 {
+      top: 25%;
+      left: 12%;
+      animation-delay: 0s;
+    }
+
+    .chip-2 {
+      top: 75%;
+      right: 25%;
+      animation-delay: 1.5s;
+    }
+
+    .binary-code {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: #00d4ff;
+      writing-mode: vertical-lr;
+      animation: binary-flow 8s linear infinite;
+      opacity: 0.04;
+    }
+
+    .binary-1 {
+      top: 5%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .binary-2 {
+      top: 60%;
+      right: 5%;
+      animation-delay: 3s;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { 
+        opacity: 0.06;
+        background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+      }
+      50% { 
+        opacity: 0.12;
+        background: linear-gradient(90deg, transparent, #7c3aed, #00d4ff, #ec4899, transparent);
+      }
+    }
+
+    @keyframes chip-glow {
+      0%, 100% { 
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        transform: scale(1);
+      }
+      50% { 
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes binary-flow {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-200px); }
+    }
+
+    /* Main container */
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.3),
+        0 0 50px rgba(0, 212, 255, 0.1);
+      position: relative;
+      z-index: 2;
+      animation: containerAppear 1s ease-out;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed, #ec4899);
+      animation: shimmer 2s ease-in-out infinite;
+      border-radius: 20px 20px 0 0;
+    }
+
+    @keyframes containerAppear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed, #ec4899);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.3)); }
+      50% { filter: drop-shadow(0 0 15px rgba(124, 58, 237, 0.5)); }
+    }
+
+    .logout {
+      background: linear-gradient(45deg, #dc2626, #ef4444);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logout::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+      background: linear-gradient(45deg, #b91c1c, #dc2626);
+    }
+
+    .logout:hover::before {
+      left: 100%;
+    }
+
+    /* Welcome message */
+    .welcome-message {
+      background: rgba(0, 212, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .welcome-message::before {
+      content: '💫';
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(-50%); }
+      40% { transform: translateY(-60%); }
+      60% { transform: translateY(-40%); }
+    }
+
+    /* Form styling */
+    form {
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .form-header::before {
+      content: '📝';
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .form-header h3 {
+      color: #00d4ff;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 20px;
+      font-size: 16px;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 15px;
+      font-family: 'SF Pro Display', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    textarea::placeholder {
+      color: #64748b;
+    }
+
+    textarea:focus {
+      border-color: #00d4ff;
+      background: rgba(0, 212, 255, 0.05);
+      box-shadow: 
+        0 0 0 3px rgba(0, 212, 255, 0.1),
+        0 0 20px rgba(0, 212, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    button {
+      padding: 15px 30px;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
+      background: linear-gradient(45deg, #7c3aed, #ec4899);
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Notes section */
+    .notes-section {
+      margin-top: 40px;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .notes-header::before {
+      content: '🗒️';
+      margin-right: 12px;
+      font-size: 1.5rem;
+    }
+
+    .notes-header h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .notes-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .note-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .note-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, #00d4ff, #7c3aed, #ec4899);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-5px);
+      background: rgba(0, 212, 255, 0.05);
+      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.1);
+      border-color: rgba(0, 212, 255, 0.3);
+    }
+
+    .note-card:hover::before {
+      opacity: 1;
+    }
+
+    .note-content {
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .note-date {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .note-date::before {
+      content: '🕒';
+      margin-right: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 2px dashed rgba(0, 212, 255, 0.2);
+      border-radius: 15px;
+      color: #94a3b8;
+    }
+
+    .empty-state::before {
+      content: '📄';
+      display: block;
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .container {
+        padding: 25px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .header h2 {
+        font-size: 1.5rem;
+      }
+
+      textarea {
+        height: 100px;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      position: relative;
+      pointer-events: none;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid #ffffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating tech elements -->
+  <div class="floating-elements">
+    <!-- Circuit lines -->
+    <div class="floating-element circuit-line circuit-1"></div>
+    <div class="floating-element circuit-line circuit-2"></div>
+    <div class="floating-element circuit-line circuit-3"></div>
+    
+    <!-- Microchips -->
+    <div class="floating-element microchip chip-1"></div>
+    <div class="floating-element microchip chip-2"></div>
+    
+    <!-- Binary code streams -->
+    <div class="floating-element binary-code binary-1">
+      101010<br>110011<br>001100<br>111000<br>010101<br>100110<br>011001<br>101101
+    </div>
+    <div class="floating-element binary-code binary-2">
+      001110<br>101011<br>110100<br>010010<br>111001<br>100101<br>011110<br>101000
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h2>Welcome, {{ request.user.username }}</h2>
+      <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <div class="welcome-message">
+      This is the best website you have ever logged in. You're lucky to access it 😄
+    </div>
+
+    <form method="POST" id="noteForm">
+      {% csrf_token %}
+      <div class="form-header">
+        <h3>Create New Note</h3>
+      </div>
+      <textarea name="content" placeholder="Write your brilliant thoughts here..." required></textarea>
+      <button type="submit" id="addBtn">Add Note</button>
+    </form>
+
+    <div class="notes-section">
+      <div class="notes-header">
+        <h3>Your Digital Vault</h3>
+      </div>
+      
+      <div class="notes-list">
+        {% for note in notes %}
+          <div class="note-card">
+            <div class="note-content">{{ note.content }}</div>
+            <div class="note-date">Added on: {{ note.created_at }}</div>
+          </div>
+        {% empty %}
+          <div class="empty-state">
+            <h4>No notes in your vault yet</h4>
+            <p>Start documenting your ideas and watch your digital library grow!</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('noteForm');
+      const addBtn = document.getElementById('addBtn');
+      const textarea = document.querySelector('textarea');
+
+      // Add focus animation to textarea
+      textarea.addEventListener('focus', function() {
+        this.style.transform = 'translateY(-3px)';
+      });
+
+      textarea.addEventListener('blur', function() {
+        this.style.transform = 'translateY(0)';
+      });
+
+      // Add loading state to form submission
+      form.addEventListener('submit', function(e) {
+        addBtn.classList.add('loading');
+        addBtn.textContent = '';
+      });
+
+      // Add hover effect to note cards
+      const noteCards = document.querySelectorAll('.note-card');
+      noteCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.background = 'rgba(0, 212, 255, 0.08)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+          this.style.background = 'rgba(255, 255, 255, 0.03)';
+        });
+      });
+
+      // Add typing counter
+      let typingTimer;
+      const typingDelay = 500;
+      
+      textarea.addEventListener('input', function() {
+        clearTimeout(typingTimer);
+        this.style.borderColor = '#00d4ff';
+        
+        typingTimer = setTimeout(() => {
+          this.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+        }, typingDelay);
+      });
+
+      // Add smooth scroll for new notes
+      if (window.location.hash === '#new-note') {
+        setTimeout(() => {
+          textarea.focus();
+          textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 500);
+      }
+
+      // Add keyboard shortcuts
+      document.addEventListener('keydown', function(e) {
+        // Ctrl/Cmd + Enter to submit form
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          if (textarea.value.trim()) {
+            form.submit();
+          }
+        }
+      });
+
+      // Add character count (optional enhancement)
+      const maxLength = 500;
+      textarea.addEventListener('input', function() {
+        const remaining = maxLength - this.value.length;
+        if (remaining < 50) {
+          this.style.borderColor = remaining < 0 ? '#ef4444' : '#f59e0b';
+        } else {
+          this.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+        }
+      });
+    });
+
+    // Add particle effect on successful note addition
+    function celebrateNewNote() {
+      // Create temporary celebration particles
+      for (let i = 0; i < 5; i++) {
+        const particle = document.createElement('div');
+        particle.style.cssText = `
+          position: fixed;
+          width: 10px;
+          height: 10px;
+          background: linear-gradient(45deg, #00d4ff, #7c3aed);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 1000;
+          left: 50%;
+          top: 50%;
+          animation: particle-burst 1s ease-out forwards;
+        `;
+        
+        particle.style.setProperty('--random-x', (Math.random() - 0.5) * 400 + 'px');
+        particle.style.setProperty('--random-y', (Math.random() - 0.5) * 400 + 'px');
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 1000);
+      }
+    }
+
+    // Add particle burst animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes particle-burst {
+        0% { 
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+        100% { 
+          transform: translate(calc(-50% + var(--random-x)), calc(-50% + var(--random-y))) scale(0);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - True Byte</title>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d2d5f 100%);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating tech elements */
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-element {
+      position: absolute;
+      opacity: 0.08;
+    }
+
+    .circuit-line {
+      background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+      height: 2px;
+      animation: pulse-line 4s ease-in-out infinite;
+    }
+
+    .circuit-1 {
+      width: 300px;
+      top: 15%;
+      right: 10%;
+      animation-delay: 0s;
+    }
+
+    .circuit-2 {
+      width: 250px;
+      top: 75%;
+      left: 5%;
+      transform: rotate(45deg);
+      animation-delay: 1s;
+    }
+
+    .circuit-3 {
+      width: 180px;
+      top: 40%;
+      right: 25%;
+      transform: rotate(-30deg);
+      animation-delay: 2s;
+    }
+
+    .microchip {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, #1e293b, #334155);
+      border: 2px solid #00d4ff;
+      position: relative;
+      animation: chip-glow 3s ease-in-out infinite;
+    }
+
+    .microchip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed);
+      opacity: 0.3;
+    }
+
+    .chip-1 {
+      top: 20%;
+      left: 15%;
+      animation-delay: 0s;
+    }
+
+    .chip-2 {
+      top: 80%;
+      right: 20%;
+      animation-delay: 1.5s;
+    }
+
+    .binary-code {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #00d4ff;
+      writing-mode: vertical-lr;
+      animation: binary-flow 8s linear infinite;
+      opacity: 0.06;
+    }
+
+    .binary-1 {
+      top: 10%;
+      left: 8%;
+      animation-delay: 0s;
+    }
+
+    .binary-2 {
+      top: 30%;
+      right: 8%;
+      animation-delay: 3s;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { 
+        opacity: 0.08;
+        background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+      }
+      50% { 
+        opacity: 0.15;
+        background: linear-gradient(90deg, transparent, #7c3aed, #00d4ff, #ec4899, transparent);
+      }
+    }
+
+    @keyframes chip-glow {
+      0%, 100% { 
+        box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        transform: scale(1);
+      }
+      50% { 
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes binary-flow {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-200px); }
+    }
+
+    /* Login box styling */
+    .login-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 
+        0 25px 45px rgba(0, 0, 0, 0.3),
+        0 0 50px rgba(0, 212, 255, 0.1);
+      width: 400px;
+      position: relative;
+      overflow: hidden;
+      animation: loginBoxAppear 1s ease-out;
+    }
+
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed, #ec4899);
+      animation: shimmer 2s ease-in-out infinite;
+    }
+
+    @keyframes loginBoxAppear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+      font-size: 2rem;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed, #ec4899);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    .login-box h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .login-box label {
+      display: block;
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .login-box input::placeholder {
+      color: #64748b;
+    }
+
+    .login-box input:focus {
+      outline: none;
+      border-color: #00d4ff;
+      background: rgba(0, 212, 255, 0.05);
+      box-shadow: 
+        0 0 0 3px rgba(0, 212, 255, 0.1),
+        0 0 20px rgba(0, 212, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(45deg, #00d4ff, #7c3aed);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .login-box button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-box button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.3);
+      background: linear-gradient(45deg, #7c3aed, #ec4899);
+    }
+
+    .login-box button:hover::before {
+      left: 100%;
+    }
+
+    .login-box button:active {
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .footer a {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      transition: width 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: #7c3aed;
+    }
+
+    .footer a:hover::after {
+      width: 100%;
+    }
+
+    /* Responsive design */
+    @media (max-width: 480px) {
+      .login-box {
+        width: 90%;
+        margin: 20px;
+        padding: 40px 30px;
+      }
+
+      .login-box h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Loading animation for form submission */
+    .loading {
+      position: relative;
+      pointer-events: none;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid #ffffff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating tech elements -->
+  <div class="floating-elements">
+    <!-- Circuit lines -->
+    <div class="floating-element circuit-line circuit-1"></div>
+    <div class="floating-element circuit-line circuit-2"></div>
+    <div class="floating-element circuit-line circuit-3"></div>
+    
+    <!-- Microchips -->
+    <div class="floating-element microchip chip-1"></div>
+    <div class="floating-element microchip chip-2"></div>
+    
+    <!-- Binary code streams -->
+    <div class="floating-element binary-code binary-1">
+      101010<br>110011<br>001100<br>111000<br>010101<br>100110<br>011001<br>101101
+    </div>
+    <div class="floating-element binary-code binary-2">
+      001110<br>101011<br>110100<br>010010<br>111001<br>100101<br>011110<br>101000
+    </div>
+  </div>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>Login to True Byte</h2>
+      <form class="form-signin" method="post" action="/login" id="loginForm">
+        {% csrf_token %} 
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button class="btn btn-lg btn-primary btn-block" type="submit" id="loginBtn">
+          Login
+        </button>
+      </form>
+      <div class="footer">
+        {% comment %} Don't have an account? <a href="#">Sign up</a> {% endcomment %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add smooth animations and interactions
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('input');
+      const form = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
+
+      // Add focus animations to inputs
+      inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+          this.parentElement.style.transform = 'translateX(5px)';
+        });
+
+        input.addEventListener('blur', function() {
+          this.parentElement.style.transform = 'translateX(0)';
+        });
+      });
+
+      // Add loading state to form submission
+      form.addEventListener('submit', function(e) {
+        loginBtn.classList.add('loading');
+        loginBtn.textContent = '';
+        
+        // Simulate loading (remove this in production)
+        setTimeout(() => {
+          loginBtn.classList.remove('loading');
+          loginBtn.textContent = 'Login';
+        }, 2000);
+      });
+
+      // Add typing effect to title
+      const title = document.querySelector('h2');
+      const originalText = title.textContent;
+      let index = 0;
+      
+      function typeWriter() {
+        if (index < originalText.length) {
+          title.textContent = originalText.substring(0, index + 1);
+          index++;
+          setTimeout(typeWriter, 100);
+        }
+      }
+
+      // Start typing effect
+      setTimeout(() => {
+        title.textContent = '';
+        typeWriter();
+      }, 500);
+    });
+
+    // Add particle effect on mouse move
+    document.addEventListener('mousemove', function(e) {
+      const loginBox = document.querySelector('.login-box');
+      const rect = loginBox.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+        const intensity = Math.min(x / rect.width, y / rect.height);
+        loginBox.style.background = `rgba(0, 212, 255, ${0.05 + intensity * 0.05})`;
+      } else {
+        loginBox.style.background = 'rgba(255, 255, 255, 0.05)';
+      }
+    });
+  </script>
+</body>
+</html>

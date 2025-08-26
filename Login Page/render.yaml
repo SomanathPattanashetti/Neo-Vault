@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: truebyte
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn userproject.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: DJANGO_DEBUG
+        value: False
